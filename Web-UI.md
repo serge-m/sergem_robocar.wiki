@@ -1,4 +1,6 @@
-Experimental web UI is written using NodeJS. The aim of this component is to control the robocar from any device with a browser.
+Experimental web UI is written using NodeJS. Work in progress. 
+
+The aim of this component is to control the robocar from any device with a browser.
 
 The user connects to the robocar's rasbperry via WIFI, accesses a certain endpoint and is able to launch AI-based driver or rosbag recording.
 
