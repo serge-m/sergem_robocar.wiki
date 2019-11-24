@@ -10,3 +10,14 @@ The user connects to the robocar's rasbperry via WIFI, accesses a certain endpoi
 [https://nodejs.org/dist/v12.13.1/node-v12.13.1-linux-armv7l.tar.xz](https://nodejs.org/dist/v12.13.1/node-v12.13.1-linux-armv7l.tar.xz)
 
 * Unpack the archive to your python environment you use for the robocar. Make sure each directory is extracted to the corresponding target directory (e.g. bin -> bin, lib -> lib etc.)  
+
+
+* Activate the the virtual environment.
+
+* run something like node index.js
+
+* connect your target device to the RPi via Wifi 
+
+* access the port on RPi (http://YOUR_PI_ADDRESS:3000/)
+
+* use the UI
