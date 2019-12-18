@@ -67,6 +67,8 @@ From that moment you should be able to control your car via radio. (TODO: check,
 
 # Launching the robocar software stack
 
+TODO: add a link to the pretrained network.
+
 To start the stack without the AI driver:
 ```
 roslaunch ./scripts/robocar_record.launch

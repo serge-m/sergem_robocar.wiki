@@ -3,6 +3,14 @@
 3. [Preprocessing](#preprocessing) - converting data from rosbag to CSVs + images
 4. [Training neural network](#training-neural-network)
 
+The AI driver is based on a convolutional neural network that is trained in a supervised setup. The input of the NN
+is images from the camera. The output is steering angle and speed.
+
+Normally one would collect the data using the hardware at hand. Alternatively one can start with some preprocessed data
+and skip to the last part
+
+
+
 ## Collecting data 
 Data collection is required for training an AI driver node that controls the car in autonomous mode.
 For data collection you need to [setup your car](Setup.html), remote control and start rosbag recording.
@@ -66,6 +74,15 @@ Alternatively one can try to use command line converted (may be obsolete):
 
 
 ## Training neural network
+
+### Some preprocessed data to start with
+
+* [sergem_robocar_20191003_v3](https://yadi.sk/d/BL9948a4K9lKJw)
+* [sergem_robocar_20191106](https://yadi.sk/d/Elce3X5ecgctDg)
+* [sergem_robocar_20191127](https://yadi.sk/d/r4hCJQXwDqOwvA)
+
+
+### Actually training
 Use `catkin_ws/src/ai_pilot_keras/scripts/train_nn.ipynb` notebook for network training.
 
 
