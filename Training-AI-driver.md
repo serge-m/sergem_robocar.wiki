@@ -80,6 +80,7 @@ Alternatively one can try to use command line converted (may be obsolete):
 * [sergem_robocar_20191003_v3](https://yadi.sk/d/BL9948a4K9lKJw)
 * [sergem_robocar_20191106](https://yadi.sk/d/Elce3X5ecgctDg)
 * [sergem_robocar_20191127](https://yadi.sk/d/r4hCJQXwDqOwvA)
+* [sergem_robocar_20191202](https://yadi.sk/d/c0QAxwun7jD8DQ)
 
 
 ### Actually training
