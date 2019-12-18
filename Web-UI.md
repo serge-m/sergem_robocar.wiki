@@ -16,7 +16,7 @@ The user connects to the robocar's rasbperry via WIFI, accesses a certain endpoi
 
 * Activate the the virtual environment.
 
-* run something like node index.js
+* run something like `node index.js`
 
 * connect your target device to the RPi via Wifi 
 

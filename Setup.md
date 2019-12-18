@@ -1,6 +1,154 @@
+# Installation on Raspberry Pi with Ubiquity image
+
+
+* Download and deploy the [ubiquity image](https://downloads.ubiquityrobotics.com/pi.html) on your Raspberry.
+That is a Ubuntu image with preinstalled ROS Kinetic, ROS core running as a service on startup and wifi connections.
+Start the Raspberry and follow the instructions from Ubiquity to get the access to it from your computer via Wi-Fi and ssh.
+Alternatively one could probably work directly with Raspberry if monitor and keyboard is connected.
+
+* `sudo apt install -y libatlas-base-dev libhdf5-dev libhdf5-serial-dev libjpeg62 git`
+
+
+* We will work in a [virtual environment](https://docs.python.org/3.6/tutorial/venv.html) for python to keep the system python clean.
+We will call our environment `py3` to note that we use python version 3.
+```
+sudo apt install python3-venv
+cd ~/robocar/
+python3 -m venv py3
+source py3/bin/activate
+pip install --upgrade pip
+```
+
+
+* Installing requirements. To avoid building python packages from sources on Raspberry we will try to use precompiled version
+for Raspberry from piwheels.org.
+```
+mkdir -p $HOME/.config/pip/
+echo -e "[global]\nextra-index-url=https://www.piwheels.org/simple\n" >> $HOME/.config/pip/pip.conf
+```
+Actual installation:
+```
+pip install rospkg tensorflow pillow
+```
+
+* Installing required ROS packages
+```
+sudo apt install ros-kinetic-ackermann-msgs
+```
+
+* Get the code
+```
+git clone https://github.com/serge-m/sergem_robocar.git robocar
+cd robocar
+git submodule update  --init
+```
+
+* Create ROS workspace, build and activate the development environment.
+```
+cd ~/robocar/catkin_ws/
+catkin_make build
+source devel/setup.bash
+```
+
+Now one can run the code of the robocar.
+
+
+
+# Installation of Arduino firmware
+The Arduino (or compatible controller) is used as a proxy between hardware (servos, ESC), radio receiver and ROS on Rasbperry.
+It is connected to the Raspberry via USB cable. At the same time the Arduino can be connected to any other computer for installation
+and debugging.
+
+Connect the Arduino to your computer, launch Arduino IDE, open `catkin_ws/src/pwm_radio_arduino/arduino/pwm_radio_arduino`
+and upload it to the arduino.
+
+From that moment you should be able to control your car via radio. (TODO: check, maybe you need to run the next section first)
+
+
+# Launching the robocar software stack
+
+To start the stack without the AI driver:
+```
+roslaunch ./scripts/robocar_record.launch
+```
+
+To start the stack with AI driver:
+```
+roslaunch ./scripts/robocar.launch
+```
+
+
+## Control modes
+By default the car is controlled by the radio. Alternatively one can enable AI driver. The switch is implemented via
+sending ROS message to `/pwm_radio_arduino/mode`.
+
+To enable AI driver run
+```
+rostopic pub /pwm_radio_arduino/mode std_msgs/Int32 --once "data: 2"
+```
+
+There is a safer mode that stops the car as soon as the radio receiver is off:
+```
+rostopic pub /pwm_radio_arduino/mode std_msgs/Int32 --once "data: 3"
+```
+
+# Camera setup
+To achieve good results you may need to configure your Raspberry Pi camera. Launch the robocar stack, open the preview for
+the camera, camera settings and adjust the camera parameters so that the image looks natural (not too dark, not too light, not blurred, etc...)
+
+Preview images from raspicam:
+```
+rqt_image_view
+```
+
+Set up camera parammeters with
+```
+rosrun rqt_reconfigure rqt_reconfigure
+```
+
+Save parameters to a file. By default the `robocar*.launch` files use `catkin_ws/src/robocar_config/camera_settings.yaml` as a config for camera.
+You can either overwrite it with your settings, or create your own launch file.
+
+To load custom camera parameters manually from file run
+```
+rosrun dynamic_reconfigure dynparam load /raspicam_node your_camera_settings.yaml
+```
+
+# Steering and speed range
+The AI driver uses ranges [-1, 1] for steering and speed control. The RC car uses PWM values for the same purpose.
+Steering translator node is converting the [-1, 1] to the values of PWM.
+
+To tune steering angles and speed range change the corresponding parameters of translation using rqt_reconfigure:
+rosrun rqt_reconfigure rqt_reconfigure
+
+
+## Checking data values
+To understand if everything works correctly one can plot the values of the steering :
+```
+rqt_plot
+```
+
+or (for /pwm_radio_arduino/driver_pwm)
+
+```
+rostopic echo /pwm_radio_arduino/driver_pwm
+```
+
 # Possible issues
 
+## libhdf5_serial error while runnign AI driver
+
+`ImportError: libhdf5_serial.so.100: cannot open shared object file: No such file or directory`
+Try to install h5py with a fixed version of HDF5:
+
+  ```
+  pip uninstall h5py
+  HDF5_VERSION=1.8.16 pip install --no-binary=h5py h5py
+  ```
+
+
 ## load_img from keras or Pillow load empty (black) image
+
 Script for reproducing:
 ```python
 from keras_preprocessing.image.utils import load_img, img_to_array
