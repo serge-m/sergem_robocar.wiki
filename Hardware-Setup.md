@@ -9,3 +9,10 @@ Robocar architecture:
 ![sergem robocar architecture with arduino](img/architecture_robocar_bb.png)
 
 
+
+Some reasons to use arduino as a proxy:
+* Ability debug hardware interaction without raspberry (one can connect the arduino to any PC via USB) 
+* Arduino serves as a dedicated controller for reading PWM signals from RC receiver. It is possible to do it with raspberry, but it would take away some CPU cycles (probably)
+* it is cheap (2-10 Euros) 
+* Additional layer of protection of Raspberry against high currents in the car (not sure)
+
