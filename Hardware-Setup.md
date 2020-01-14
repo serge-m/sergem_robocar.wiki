@@ -1,4 +1,4 @@
-Hardware of the robocar is very similar to the one used in donkeycar project. I used a chassis from the stock RC car [Absima Abs1](https://www.absima.shop/RC-CARS/RC-Off-Road-Electric/1-10-EP-Sand-Buggy-ASB1-4WD-RTR-waterproof-incl-bat-charger-.htm?shop=absima_en&SessionId=&a=article&ProdNr=12203&t=17960&c=19052&p=19052).
+Hardware of the robocar is very similar to the one used in donkeycar project. I used a chassis from the stock RC car [Absima ASB1](https://www.absima.shop/RC-CARS/RC-Off-Road-Electric/1-10-EP-Sand-Buggy-ASB1-4WD-RTR-waterproof-incl-bat-charger-.htm?shop=absima_en&SessionId=&a=article&ProdNr=12203&t=17960&c=19052&p=19052).
 
 ![robocar hardware](img/hardware/robocar-full-view.jpg) 
 
