@@ -75,7 +75,7 @@ You can either train it yourself or use the pretrained one.
 
 ### Pretrained models
 
-* 2019-12-03 (linear_20191203_aug2_fliplr_relu4dense_moredata.model](https://yadi.sk/d/gQXnkZ2WyhVaow) - model from the Berlin Robocar competition 2019
+* 2019-12-03 [linear_20191203_aug2_fliplr_relu4dense_moredata.model](https://yadi.sk/d/gQXnkZ2WyhVaow) - model from the Berlin Robocar competition 2019
 
 
 ## Launching
