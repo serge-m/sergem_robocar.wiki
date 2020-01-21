@@ -65,9 +65,21 @@ and upload it to the arduino.
 From that moment you should be able to control your car via radio. (TODO: check, maybe you need to run the next section first)
 
 
+
+
 # Launching the robocar software stack
 
-TODO: add a link to the pretrained network.
+## Preparing NN model
+To launch the robocar software stack you need to prepare a machine learning model that controls the steering.
+You can either train it yourself or use the pretrained one.
+
+### Pretrained models
+
+* 2019-12-03 (linear_20191203_aug2_fliplr_relu4dense_moredata.model](https://yadi.sk/d/gQXnkZ2WyhVaow) - model from the Berlin Robocar competition 2019
+
+
+## Launching
+ 
 
 To start the stack without the AI driver:
 ```
