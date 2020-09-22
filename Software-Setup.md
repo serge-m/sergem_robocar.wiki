@@ -1,4 +1,4 @@
-# Installation on Raspberry Pi with Ubiquity image
+# Installation on Raspberry Pi
 
 
 * Install Ros Melodic on Rasberry Pi according to the guide at [https://serge-m.github.io/ros-experience.html](https://serge-m.github.io/ros-experience.html).
@@ -26,6 +26,7 @@ echo -e "[global]\nextra-index-url=https://www.piwheels.org/simple\n" >> $HOME/.
 ```
 Actual installation:
 ```
+pip install cython wheel
 pip install rospkg tensorflow pillow
 ```
 
