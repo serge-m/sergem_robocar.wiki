@@ -44,6 +44,7 @@ git submodule update  --init
 
 * Create ROS workspace, build and activate the development environment.
 ```
+source /opt/ros/melodic/setup.bash
 cd ~/robocar/catkin_ws/
 catkin_make build
 source devel/setup.bash
