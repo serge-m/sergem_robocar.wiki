@@ -1,10 +1,8 @@
 # Installation on Raspberry Pi with Ubiquity image
 
 
-* Download and deploy the [ubiquity image](https://downloads.ubiquityrobotics.com/pi.html) on your Raspberry.
-That is a Ubuntu image with preinstalled ROS Kinetic, ROS core running as a service on startup and wifi connections.
-Start the Raspberry and follow the instructions from Ubiquity to get the access to it from your computer via Wi-Fi and ssh.
-Alternatively one could probably work directly with Raspberry if monitor and keyboard is connected.
+* Install Ros Melodic on Rasberry Pi according to the guide at [https://serge-m.github.io/ros-experience.html](https://serge-m.github.io/ros-experience.html).
+  Alternatively one can use ROS Kinetic from [ubiquity image](https://downloads.ubiquityrobotics.com/pi.html). That may imply some changes in the installation procedure.
 
 * `sudo apt install -y libatlas-base-dev libhdf5-dev libhdf5-serial-dev libjpeg62 git`
 
@@ -33,7 +31,7 @@ pip install rospkg tensorflow pillow
 
 * Installing required ROS packages
 ```
-sudo apt install ros-kinetic-ackermann-msgs
+sudo apt install ros-melodic-ackermann-msgs ros-melodic-rosserial-python
 ```
 
 * Get the code
