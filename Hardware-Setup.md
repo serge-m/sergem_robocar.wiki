@@ -6,10 +6,12 @@ I used a chassis from the stock RC car
 
 The major difference is replacing PCA9685 with arduino and Xbox/playstation joystick with a standard RC. 
 
+### Standard donkeycar
 Donkeycar standard hardware looks like this:
 
 ![Donkeycar standard architecture](img/architecture_donkeycar_bb.png)
 
+### Robocar hardware with PCA9685 (older version)
 <details>
 <summary>Robocar hardware with PCA9685 (older version)</summary>
 
@@ -23,7 +25,7 @@ Here is how it looks like:
 
 </details>
 
-Robocar hardware without PCA9685 (newer version):
+### Robocar hardware without PCA9685 (newer version)
 
 TODO: add schema
  
