@@ -93,19 +93,17 @@ roslaunch ./scripts/robocar.launch
 
 
 ## Control modes
-By default the car is controlled by the radio. Alternatively one can enable AI driver. The switch is implemented via
-sending ROS message to `/pwm_radio_arduino/mode`.
+The car is controlled by radio (via RC receiver) and AI driver. 
 
-To enable AI driver run
-```
-rostopic pub /pwm_radio_arduino/mode std_msgs/Int32 --once "data: 2"
-```
+If the radio is completely off the car stops. It's a protection against running away.
+Arduino determines if the radio is on by checking voltage on one of the pins. 
+That pin is connected to the power supply of the radio receiver. 
 
-There is a safer mode that stops the car as soon as the radio receiver is off:
-```
-rostopic pub /pwm_radio_arduino/mode std_msgs/Int32 --once "data: 3"
-```
 
+If the radio is on and all the controls are on "idle" state then the controls from the AI driver are used.
+
+If the radio is on and radio controls are non-default, then the signal from radio is used.
+ 
 # Camera setup
 To achieve good results you may need to configure your Raspberry Pi camera. Launch the robocar stack, open the preview for
 the camera, camera settings and adjust the camera parameters so that the image looks natural (not too dark, not too light, not blurred, etc...)

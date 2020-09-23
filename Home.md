@@ -12,7 +12,8 @@ This is a modified version of the robocar.
 ![serge-m robocar architecture](img/sergem-robocar-diagram.svg)
 
 The Robocar runs on [Robot Operating System](https://www.ros.org/) (ROS).
-I use Ubuntu image with [preinstalled ROS from ubiquity](https://downloads.ubiquityrobotics.com/pi.html).
+I use Ubuntu 18 with ROS Melodic. 
+The original version was based on  [Ubiquiti ROS Kinetic image preinstalled ROS](https://downloads.ubiquityrobotics.com/pi.html).
 
 The system consists of the following nodes.
 * `raspicam_node` - captures the images from Raspberry Pi camera and publishes to a ROS topic
@@ -29,6 +30,7 @@ The system consists of the following nodes.
 # Minimum required knowledge
 * Hardware setup
   * Basic electronics
+  * Optional - soldering
 * Software setup
   * Linux basics
   * Python

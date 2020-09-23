@@ -27,7 +27,7 @@ roslaunch ./scripts/robocar_record.launch
 
 Start recording of camera data and steering data:
 ```
-rosbag record --split --duration=180s -o robocar_recording_ /raspicam_node/image/compressed /pwm_radio_arduino/radio_pwm
+rosbag record --split --duration=180s -o robocar_recording_ /raspicam_node/image/compressed /pwm_radio_arduino/control_result
 ```
 
 
