@@ -8,7 +8,7 @@ alt="Video: Robocar driving autonomously" width="640" height="360" border="10" /
 
 # Architecture
 
-This is a modified version of the robocar.
+This is a modified version of the donkeycar rewritten with ROS.
 ![serge-m robocar architecture](img/sergem-robocar-diagram.svg)
 
 The Robocar runs on [Robot Operating System](https://www.ros.org/) (ROS).
